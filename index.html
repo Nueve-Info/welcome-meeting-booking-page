@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You — NueveFolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #ffffff;
+      --white: #ffffff;
+      --heading: #030303;
+      --paragraphs: #646262;
+      --border: rgba(15, 13, 13, 0.12);
+      --background-dark: #3f3f3f;
+      --accent-a1: #e7752b;
+      --accent-a2: #ff8a00;
+      --accent-c1: #4190ff;
+      --accent-c2: #00c2ff;
+      --accent-d1: #29f3b2;
+      --accent-d2: #00d293;
+      --accent-d3: #00a372;
+      --green-background: #cafae1;
+      --light-grey-2: #9f9f9f;
+      --light-grey-3: #626262;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--paragraphs);
+      background-color: var(--background);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Navbar (matches Nueve Global pill style) ── */
+    .navbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 20px 25px 0;
+    }
+
+    .nav-block {
+      display: flex;
+      max-width: 1130px;
+      width: 100%;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    /* ── Wrapper ── */
+    .wrapper {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative blur circles — removed */
+
+    /* ── Section (Nueve pattern) ── */
+    .section {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 85px 25px;
+    }
+
+    .section-hero {
+      padding-top: 80px;
+      padding-bottom: 60px;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 1240px;
+      width: 100%;
+    }
+
+    .block-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      padding: 0 15px;
+    }
+
+    /* ── Hero Section ── */
+    .hero-text {
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background-color: var(--green-background);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-d3);
+      margin-bottom: 18px;
+    }
+
+    .badge svg {
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 48px;
+      line-height: 50.4px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 28.8px;
+      color: var(--paragraphs);
+      max-width: 560px;
+    }
+
+    .hero-image {
+      margin-top: 32px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    /* ── Meeting Card Section ── */
+    .section-meeting {
+      padding-top: 0;
+      padding-bottom: 85px;
+    }
+
+    .meeting-card {
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meeting-header {
+      margin-bottom: 16px;
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--accent-a1), var(--accent-a2));
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 36px;
+      line-height: 43.2px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .meeting-desc {
+      font-size: 16px;
+      line-height: 25.6px;
+      color: var(--paragraphs);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    /* ── Checklist ── */
+    .checklist {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .checklist li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-emoji {
+      flex-shrink: 0;
+      font-size: 22px;
+      line-height: 1;
+      margin-right: 14px;
+    }
+
+    .checklist li span {
+      font-size: 16px;
+      line-height: 22.4px;
+      font-weight: 500;
+      color: var(--heading);
+    }
+
+    /* ── Calendar Embed ── */
+    .calendar-embed {
+      width: 100%;
+    }
+
+    .calendar-iframe {
+      width: 100%;
+      height: 750px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--white);
+    }
+
+    .calendar-fallback {
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--light-grey-2);
+      text-align: center;
+    }
+
+    .calendar-fallback a {
+      color: var(--accent-a1);
+      text-decoration: underline;
+    }
+
+    .calendar-fallback a:hover {
+      color: var(--accent-a2);
+    }
+
+    /* ── Footer ── */
+    .section-footer {
+      display: flex;
+      margin-top: 0;
+      padding: 40px 25px 30px;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--background);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 1240px;
+      width: 100%;
+    }
+
+    .footer-logo {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    .footer-logo span {
+      font-weight: 500;
+    }
+
+    .text-footer-down {
+      margin-bottom: 0;
+      color: var(--light-grey-2);
+      font-size: 12px;
+      line-height: 19.2px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 991px) {
+      h1 {
+        font-size: 42px;
+        line-height: 46.2px;
+      }
+
+      h2 {
+        font-size: 32px;
+        line-height: 38.4px;
+      }
+
+      .meeting-card {
+        padding: 48px 40px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section-hero {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 32px;
+        line-height: 38.4px;
+      }
+
+      h2 {
+        font-size: 28px;
+        line-height: 33.6px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+        line-height: 25.6px;
+      }
+
+      .meeting-card {
+        padding: 40px 28px;
+      }
+
+      .calendar-iframe {
+        height: 700px;
+      }
+    }
+
+    @media (max-width: 478px) {
+      .section {
+        padding: 60px 16px;
+      }
+
+      .section-hero {
+        padding-top: 48px;
+        padding-bottom: 32px;
+      }
+
+      h1 {
+        font-size: 28px;
+        line-height: 33.6px;
+      }
+
+      h2 {
+        font-size: 24px;
+        line-height: 30px;
+      }
+
+      .meeting-card {
+        padding: 32px 20px;
+      }
+
+      .calendar-iframe {
+        height: 650px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-block">
+      <a href="https://nueve.design" class="logo">NueveFolio</a>
+    </div>
+  </nav>
+
+  <!-- Wrapper -->
+  <div class="wrapper">
+    <!-- Hero: Thank You -->
+    <section class="section section-hero">
+      <div class="content">
+        <div class="block-page">
+          <div class="hero-text">
+            <div class="badge">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M13.333 4L6 11.333 2.667 8" stroke="#00a372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Application Received
+            </div>
+            <h1>Welcome on the list 🔥</h1>
+            <p class="subtitle">You're on the waitlist! We've sent a confirmation to your inbox.</p>
+            <img src="69c2989543ffd59e48b0b71c_thank you page.png" alt="Thank you" class="hero-image">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meeting Booking Card -->
+    <section class="section section-meeting">
+      <div class="content">
+        <div class="block-page">
+          <div class="meeting-card">
+            <div class="meeting-header">
+              <p class="step-label">Your next step</p>
+              <h2>Let's meet on your personal guidance call!</h2>
+            </div>
+
+            <p class="meeting-desc">Join on a 20-minute call with your mentor to map out a learning plan built around your goals.</p>
+
+            <ul class="checklist">
+              <li>
+                <span class="check-emoji">🎯</span>
+                <span>Get a personalised assessment of where you are</span>
+              </li>
+              <li>
+                <span class="check-emoji">🗺️</span>
+                <span>Build your custom learning &amp; development plan</span>
+              </li>
+              <li>
+                <span class="check-emoji">🎁</span>
+                <span>Walk away with a free personal growth guideline</span>
+              </li>
+            </ul>
+
+            <div class="calendar-embed">
+              <p class="calendar-fallback">Can't see the calendar? <a href="https://calendar.notion.so/meet/stanswiatkiewicz/welcome-t" target="_blank" rel="noopener noreferrer">Open it here</a></p>
+              <iframe
+                src="https://calendar.notion.so/meet/stanswiatkiewicz/welcome-t"
+                title="Book your personal guidance call"
+                class="calendar-iframe"
+                loading="lazy"
+                allow="clipboard-write"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="section-footer">
+    <div class="footer-content">
+      <a href="https://nueve.design" class="footer-logo">nueve</a>
+      <p class="text-footer-down">&copy; 2026 DOKO Stanislaw Swiatkiewicz. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
